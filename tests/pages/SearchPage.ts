@@ -24,6 +24,10 @@ export class SearchPage extends BasePage {
     await this.topResultCard.waitFor({ state: 'visible' });
   }
 
+  async submit(): Promise<void> {
+    await this.searchInput.press('Enter');
+  }
+
   async clear(): Promise<void> {
     await this.clearButton.click();
   }

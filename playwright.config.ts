@@ -27,12 +27,17 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    headless:false,//his forces Playwright to open visible browser windows
+    /* Visible browser windows locally; headless on CI (GitHub Actions sets CI=true). */
+    headless: !process.env.CI,
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: 'https://accounts.spotify.com',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: process.env.PW_REPORT_ALL ? 'on' : 'on-first-retry',
+
+    /* Full evidence for review runs (`npm run test:report` sets PW_REPORT_ALL=1). */
+    video: process.env.PW_REPORT_ALL ? 'on' : 'off',
+    screenshot: process.env.PW_REPORT_ALL ? 'on' : 'off',
 
     /* Reuse a manually-captured, already-authenticated session (see `npm run auth:capture`). Falls back to no storageState until one exists. */
     storageState: hasAuthFile ? authFile : undefined,
