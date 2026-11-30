@@ -28,7 +28,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Visible browser windows locally; headless on CI (GitHub Actions sets CI=true). */
-    headless: !process.env.CI,
+    headless: !!process.env.CI,
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: 'https://accounts.spotify.com',
 

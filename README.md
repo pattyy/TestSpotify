@@ -149,6 +149,6 @@ npx playwright show-report
 
 ## Notes
 
-- `playwright.config.ts` runs with a visible browser locally and headless on CI (`headless: !process.env.CI`).
+- `playwright.config.ts` runs with a visible browser locally and headless on CI (`headless: !!process.env.CI`).
 - CI (`.github/workflows/playwright.yml`) runs only the `NoAuth` specs until the `SPOTIFY_EMAIL` and `SPOTIFY_PASSWORD` GitHub secrets are configured. After that, change the workflow to run the full suite.
 - `baseURL` is set to `https://accounts.spotify.com` (the login page). The search specs open `https://open.spotify.com/` directly.
