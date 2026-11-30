@@ -1,10 +1,14 @@
 {
   "name": "spotify",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Playwright E2E tests for the Spotify web app",
   "scripts": {
     "test": "playwright test",
+    "test:e2e": "playwright test --project=chromium",
+    "test:api": "playwright test tests/api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:clean": "node -e \"for (const d of ['test-results','playwright-report','blob-report']) require('fs').rmSync(d,{recursive:true,force:true})\"",
+    "test:report": "npm run test:clean && set \"PW_REPORT_ALL=1\" && playwright test --project=chromium && playwright show-report",
     "auth:capture": "playwright open --save-storage=playwright/.auth/user.json https://accounts.spotify.com/login"
   },
   "keywords": [],

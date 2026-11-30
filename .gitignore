@@ -2,20 +2,32 @@
 # Playwright
 node_modules/
 /test-results/
+/tests/test-results/
 /playwright-report/
 /tests/playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/reports/
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
 # Local development
 local/
 *.local
 .claude/settings.local.json
 .claudeignore
-.claude
-CLAUDE.md
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
 
